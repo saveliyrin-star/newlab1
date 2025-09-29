@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .login-form {
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+      width: 320px;
+    }
+
+    .login-form h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      font-size: 14px;
+      color: #444;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      margin-top: 5px;
+    }
+
+    .checkbox-group label {
+      margin-left: 8px;
+      font-weight: normal;
+      font-size: 13px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #007bff;
+      color: #fff;
+      font-size: 15px;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <form class="login-form" onsubmit="return validateForm()">
+    <h2>Login Form</h2>
+
+    <div class="form-group">
+      <label for="firstName">Ім'я:</label>
+      <input type="text" id="firstName" required>
+    </div>
+
+    <div class="form-group">
+      <label for="lastName">Прізвище:</label>
+      <input type="text" id="lastName" required>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Електронна пошта:</label>
+      <input type="email" id="email" required>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Пароль:</label>
+      <input type="password" id="password" required>
+      <div class="checkbox-group">
+        <input type="checkbox" id="showPassword" onclick="togglePassword()">
+        <label for="showPassword">Показати пароль</label>
+      </div>
+    </div>
+
+    <button type="submit">Увійти</button>
+  </form>
+
+  <script>
+    function togglePassword() {
+      let pass = document.getElementById("password");
+      pass.type = (pass.type === "password") ? "text" : "password";
+    }
+
+    function validateForm() {
+      let firstName = document.getElementById("firstName").value.trim();
+      let lastName = document.getElementById("lastName").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let password = document.getElementById("password").value.trim();
+
+      if (!firstName || !lastName || !email || !password) {
+        alert("Будь ласка, заповніть усі поля!");
+        return false;
+      }
+      alert("Форма успішно відправлена!");
+      return true;
+    }
+  </script>
+
+</body>
+</html>
